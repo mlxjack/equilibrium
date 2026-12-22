@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Google tag (Google Ads) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=AW-18457531016"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- Google Ads: conversão "Equilibrium - WhatsApp Booking Click" (chamada só no clique, ver fim da página) -->
+    <script>
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18457531016/imgRCKCHl9IdEIilnuFE',
+            'event_callback': callback
+        });
+        return false;
+      }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Equilibrium - Eventos e Ecocenter</title>
@@ -540,6 +562,12 @@
     </a>
 
     <script>
+        // Google Ads: registra a conversão ao clicar em qualquer link do WhatsApp.
+        // Sem passar a URL: o link já abre em nova aba, então não há redirecionamento a fazer.
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+            link.addEventListener('click', () => { gtag_report_conversion(); });
+        });
+
         // Menu Mobile
         function toggleMenu() {
             const nav = document.getElementById('navbar');
